@@ -56,8 +56,8 @@ export default function Dashboard({ business, products, parties, transactions, m
           <h2>Recent WhatsApp messages</h2>
           <div className="chat static">
             {messages.map((m) => (
-              <div key={m.id} className={`msg ${m.direction === 'in' ? 'out' : 'in'}`}
-                dangerouslySetInnerHTML={{ __html: formatWhatsApp(m.text) }} />
+              <div key={m.id} className={`msg ${m.direction === 'in' ? 'out' : 'in'}`}>
+                {formatWhatsApp(m.text)}</div>
             ))}
           </div>
         </div>

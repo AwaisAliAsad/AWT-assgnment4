@@ -21,7 +21,7 @@ const money = (n) => `PKR ${Number(n ?? 0).toLocaleString()}`;
 function Bubble({ m }) {
   return (
     <div className={`msg ${m.side}${RTL.test(m.text) ? ' rtl' : ''}`}>
-      <span dangerouslySetInnerHTML={{ __html: formatWhatsApp(m.text) }} />
+      <span>{formatWhatsApp(m.text)}</span>
       <span className="time">{m.time}</span>
     </div>
   );
