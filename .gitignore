@@ -1,0 +1,8 @@
+node_modules/
+.next/
+data/*.json
+data/media/
+.env*.local
+.env
+.vercel
+*.log
