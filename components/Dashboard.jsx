@@ -1,13 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { formatWhatsApp } from '@/lib/format.js';
 
 const money = (n) => `PKR ${Number(n ?? 0).toLocaleString()}`;
 
 export default function Dashboard({ business, products, parties, transactions, messages, today }) {
-  const [isOwner, setIsOwner] = useState(false);
-  useEffect(() => setIsOwner(localStorage.getItem('awaaz_role') === 'owner'), []);
-
   async function reset() {
     if (!confirm("Clear this shop's books?")) return;
     await fetch('/api/admin/reset', { method: 'POST' });
@@ -15,8 +11,6 @@ export default function Dashboard({ business, products, parties, transactions, m
   }
   async function logout() {
     await fetch('/api/logout', { method: 'POST' });
-    localStorage.clear();
-    document.cookie = 'awaaz_role=; path=/; max-age=0';
     location.href = '/';
   }
 
@@ -29,7 +23,7 @@ export default function Dashboard({ business, products, parties, transactions, m
         <div className="brand"><span className="logo">🏪</span>
           <div><h1>Owner dashboard</h1><p>{business.wa_id} · {business.language}</p></div></div>
         <div className="actions">
-          {isOwner && <button onClick={reset}>🗑️ Reset books</button>}
+          <button onClick={reset}>🗑️ Reset books</button>
           <a href="/api/admin/export">⬇️ Export</a>
           <button onClick={logout}>Log out</button>
         </div>

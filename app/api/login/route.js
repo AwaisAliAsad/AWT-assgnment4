@@ -1,8 +1,27 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { cookies } from 'next/headers';
+import { loginSchema, parseJson } from '@/lib/validation.js';
+import { createSession, SESSION_COOKIE, SESSION_TTL_SECONDS } from '@/lib/session.js';
+import { DEMO_WA_ID } from '@/lib/shop.js';
+
+const digest = (s) => createHash('sha256').update(String(s)).digest();
+
 export async function POST(request) {
-  const { password } = await request.json();
-  if (password !== process.env.ADMIN_PASSWORD) {
+  const { data, response } = await parseJson(request, loginSchema);
+  if (response) return response;
+
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected || !timingSafeEqual(digest(data.password), digest(expected))) {
     return Response.json({ error: 'wrong password' }, { status: 401 });
   }
-  // The client keeps this token and sets the role cookie.
-  return Response.json({ token: Buffer.from(`owner:${Date.now()}`).toString('base64'), role: 'owner' });
+
+  // The token lives in an httpOnly cookie: page scripts (and XSS) cannot read it.
+  (await cookies()).set(SESSION_COOKIE, await createSession({ role: 'owner', shop: DEMO_WA_ID }), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: SESSION_TTL_SECONDS,
+  });
+  return Response.json({ ok: true });
 }

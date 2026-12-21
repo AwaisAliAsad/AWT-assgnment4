@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { SESSION_COOKIE, verifySession } from './lib/session.js';
 
 function contentSecurityPolicy(nonce) {
   const dev = process.env.NODE_ENV !== 'production';
@@ -20,13 +21,14 @@ function contentSecurityPolicy(nonce) {
 
 const PROTECTED = ['/dashboard', '/api/admin'];
 
-export function middleware(request) {
+export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // Only the shop owner may open the dashboard or call the admin APIs.
+  // Early redirect for visitors who are not logged in. This is a convenience,
+  // not the security boundary: every page and Route Handler checks again.
   if (PROTECTED.some((p) => pathname.startsWith(p))) {
-    const role = request.cookies.get('awaaz_role')?.value;
-    if (role !== 'owner') {
+    const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
+    if (session?.role !== 'owner') {
       if (pathname.startsWith('/api/')) {
         return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
       }

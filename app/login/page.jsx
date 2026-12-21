@@ -2,6 +2,11 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
+// Only same-site paths: "/dashboard" yes, "//evil.com" or "https://…" no.
+function safeNext(next) {
+  return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/dashboard';
+}
+
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -16,10 +21,8 @@ function LoginForm() {
     });
     const data = await res.json();
     if (!res.ok) return setError(data.error);
-    localStorage.setItem('awaaz_token', data.token);
-    localStorage.setItem('awaaz_role', data.role);
-    document.cookie = `awaaz_role=${data.role}; path=/`;
-    router.push(params.get('next') || '/dashboard');
+    // The server set an httpOnly session cookie; nothing is stored here.
+    router.push(safeNext(params.get('next')));
   }
 
   return (

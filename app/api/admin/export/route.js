@@ -1,10 +1,13 @@
 import { getStore } from '@/lib/awaaz/db/index.js';
-import { DEMO_WA_ID, DEMO_CHANNEL } from '@/lib/shop.js';
+import { requireOwner } from '@/lib/dal.js';
+import { DEMO_CHANNEL } from '@/lib/shop.js';
 
-// Full export of the shop's books. Protected by middleware.js
-export function GET() {
+// Full export of the owner's own books.
+export async function GET(request) {
+  const { session, response } = await requireOwner(request);
+  if (response) return response;
   const store = getStore();
-  const business = store.getOrCreateBusiness(DEMO_CHANNEL, DEMO_WA_ID);
+  const business = store.getOrCreateBusiness(DEMO_CHANNEL, session.shop);
   return Response.json({
     business,
     products: store.listProducts(business.id),

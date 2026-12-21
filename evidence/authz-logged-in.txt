@@ -1,0 +1,7 @@
+$ curl -si -X POST http://localhost:3100/api/login -d {"password":"<owner password>"}  (Set-Cookie line)
+set-cookie: awaaz_session=<signed token>; Path=/; Expires=Tue, 22 Dec 2026 02:00:07 GMT; Max-Age=28800; Secure; HttpOnly; SameSite=lax
+$ curl -s -b <session> http://localhost:3100/api/admin/export
+{"business":{"id":"BIZ-36B879","channel":"simulator","wa_id":"+923001234567","name":null,"owner_name":null,"language":"u
+
+$ curl -s -b <session> -X POST http://localhost:3100/api/admin/reset -H "Origin: https://evil.example"
+{"error":"forbidden: cross-site request"} HTTP 403
