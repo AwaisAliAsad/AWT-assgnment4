@@ -44,7 +44,7 @@ function Pipeline({ meta }) {
   return <ol className="pipeline">{steps.map(([l, b]) => <li key={l}><div className="label">{l}</div><div>{b}</div></li>)}</ol>;
 }
 
-export default function Simulator({ config, offline }) {
+export default function Simulator({ status }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [lang, setLang] = useState('ur-PK');
@@ -94,17 +94,12 @@ export default function Simulator({ config, offline }) {
     } catch (err) { push(`⚠️ ${err.message}`, 'in'); }
   }
 
-  // Whisper transcription straight from the browser when speech recognition is missing.
-  async function transcribeInBrowser(blob) {
+  // The browser uploads the recording; the Route Handler holds the API key.
+  async function transcribeOnServer(blob) {
     const form = new FormData();
-    form.append('file', blob, 'voice.webm');
-    form.append('model', 'whisper-1');
-    const res = await fetch('https://api.openai.com/v1/audio/transcriptions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.NEXT_PUBLIC_OPENAI_API_KEY}` },
-      body: form,
-    });
-    return (await res.json()).text;
+    form.append('audio', blob, 'voice.webm');
+    const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+    return res.ok ? (await res.json()).text : '';
   }
 
   async function micDown() {
@@ -122,7 +117,7 @@ export default function Simulator({ config, offline }) {
         rec.ondataavailable = (e) => chunks.push(e.data);
         rec.onstop = async () => {
           stream.getTracks().forEach((t) => t.stop());
-          const text = await transcribeInBrowser(new Blob(chunks, { type: rec.mimeType }));
+          const text = await transcribeOnServer(new Blob(chunks, { type: rec.mimeType }));
           if (text) send(text);
         };
         rec.start(); recorder.current = rec; setLive(true);
@@ -146,7 +141,7 @@ export default function Simulator({ config, offline }) {
           <div><h1>Awaaz</h1><p>AI-powered multilingual WhatsApp business assistant</p></div></div>
         <div className="status">
           <span className="dot ok" />
-          <span>{offline ? 'offline-demo' : 'connected'} · stt:{config.stt.provider} · nlu:{config.nlu.provider} · tts:{config.tts.provider}</span>
+          <span>{status.mode} · stt:{status.stt} · nlu:{status.nlu} · tts:{status.tts}</span>
           <a className="owner-link" href="/dashboard">Owner dashboard →</a>
         </div>
       </header>

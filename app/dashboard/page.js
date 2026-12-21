@@ -1,6 +1,5 @@
 import { getStore } from '@/lib/awaaz/db/index.js';
 import { aggregate } from '@/lib/awaaz/domain/engine.js';
-import config from '@/lib/awaaz/config.js';
 import { DEMO_WA_ID, DEMO_CHANNEL } from '@/lib/shop.js';
 import Dashboard from '@/components/Dashboard';
 
@@ -12,7 +11,6 @@ export default function DashboardPage() {
   return (
     <Dashboard
       business={business}
-      config={config}
       products={store.listProducts(business.id)}
       parties={store.listParties(business.id)}
       transactions={store.listTransactions(business.id).slice(-25).reverse()}
