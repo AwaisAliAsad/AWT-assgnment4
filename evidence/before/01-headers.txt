@@ -1,0 +1,7 @@
+$ curl -sI http://localhost:3100/ | grep -iv '^date\|^vary\|^etag\|^keep-alive\|^connection'
+HTTP/1.1 200 OK
+X-Powered-By: Next.js
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+
+
