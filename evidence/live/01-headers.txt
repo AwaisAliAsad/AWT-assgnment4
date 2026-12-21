@@ -1,0 +1,14 @@
+$ curl -sI https://awt-assignment4.vercel.app/ | grep -iv '^date\|^age\|^vary\|^etag\|^x-vercel-id\|^server'
+HTTP/2 200 
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-YTM0NmYxMTctYjk5Mi00YzBlLWI4ZDgtYjk3Y2UzZjA4ZjQ4' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-type: text/html; charset=utf-8
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), geolocation=(), microphone=(self), payment=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /
+x-vercel-cache: MISS
+

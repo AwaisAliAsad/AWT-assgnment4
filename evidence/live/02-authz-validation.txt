@@ -1,0 +1,10 @@
+$ curl -s -w ' HTTP %{http_code}'  https://awt-assignment4.vercel.app/api/admin/export
+{"error":"unauthorized"} HTTP 401
+$ curl -s -w ' HTTP %{http_code}' -H 'Cookie: awaaz_role=owner' https://awt-assignment4.vercel.app/api/admin/export
+{"error":"unauthorized"} HTTP 401
+$ curl -s -w ' HTTP %{http_code}' -H 'x-middleware-subrequest: middleware:middleware:middleware:middleware:middleware' https://awt-assignment4.vercel.app/api/admin/export
+{"error":"unauthorized"} HTTP 401
+$ curl -s -w ' HTTP %{http_code}' -X POST https://awt-assignment4.vercel.app/api/message -H 'Content-Type: application/json' -d '{"text": 12345}'
+{"error":"invalid request","issues":[{"field":"text","message":"Invalid input: expected string, received number"}]} HTTP 400
+$ curl -s https://awt-assignment4.vercel.app/api/health
+{"ok":true,"mode":"offline-demo","providers":{"stt":"browser","nlu":"rules","tts":"none"}}
