@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 // Static security headers for every response. The Content-Security-Policy is
-// set per request in middleware.js because it carries a fresh nonce.
+// set per request in proxy.js because it carries a fresh nonce.
 const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },

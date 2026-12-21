@@ -21,7 +21,7 @@ function contentSecurityPolicy(nonce) {
 
 const PROTECTED = ['/dashboard', '/api/admin'];
 
-export async function middleware(request) {
+export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
   // Early redirect for visitors who are not logged in. This is a convenience,

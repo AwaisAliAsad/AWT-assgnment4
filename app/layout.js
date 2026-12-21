@@ -8,7 +8,7 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   // Reading the request headers renders every page per request, so each
-  // response gets the CSP nonce set in middleware.js.
+  // response gets the CSP nonce set in proxy.js.
   await headers();
   return (
     <html lang="en">

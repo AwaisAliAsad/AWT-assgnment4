@@ -6,7 +6,7 @@ import { DEMO_CHANNEL } from '@/lib/shop.js';
 import Dashboard from '@/components/Dashboard';
 
 export default async function DashboardPage() {
-  // Checked here as well as in middleware: the page must not rely on it.
+  // Checked here as well as in proxy.js: the page must not rely on it.
   const session = await getSession();
   if (session?.role !== 'owner') redirect('/login?next=/dashboard');
 
