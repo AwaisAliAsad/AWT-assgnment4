@@ -1,0 +1,14 @@
+$ npm ls next react react-dom 2>/dev/null | tail -n +2
+├─┬ next@16.5.3
+│ ├── react-dom@19.2.9 deduped
+│ ├── react@19.2.9 deduped
+│ └─┬ styled-jsx@5.1.6
+│   └── react@19.2.9 deduped
+├─┬ react-dom@19.2.9
+│ └── react@19.2.9 deduped
+└── react@19.2.9
+
+
+$ npm audit --omit=dev 2>&1 | grep -v '^$' | head -40
+found 0 vulnerabilities
+

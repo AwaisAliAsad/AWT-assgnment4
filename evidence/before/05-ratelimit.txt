@@ -1,3 +1,3 @@
-$ for i in $(seq 1 25); do curl -s -o /dev/null -w '%{http_code} ' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"waId":"+920000000099","text":"chini kitni hai"}'; done; echo
+$ for i in $(seq 1 25); do curl -s -o /dev/null -w '%{http_code} ' -X POST http://localhost:3200/api/message -H 'Content-Type: application/json' -d '{"waId":"+920000000099","text":"chini kitni hai"}'; done; echo
 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
 

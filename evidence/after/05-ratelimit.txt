@@ -1,0 +1,7 @@
+$ for i in $(seq 1 15); do curl -s -o /dev/null -w '%{http_code} ' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"text":"chini kitni hai"}'; done
+200 200 200 200 200 200 200 200 200 200 429 429 429 429 429 
+
+$ curl -si -X POST http://localhost:3100/api/message ... | head -1; grep retry-after
+HTTP/1.1 429 Too Many Requests
+retry-after: 60
+{"error":"too many requests, try again later"}

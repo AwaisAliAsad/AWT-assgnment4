@@ -1,0 +1,13 @@
+$ curl -sI http://localhost:3100/ | grep -iv '^date\|^vary\|^etag\|^keep-alive\|^connection'
+HTTP/1.1 200 OK
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), microphone=(self), payment=()
+Cross-Origin-Opener-Policy: same-origin
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-NTk4YmViOWEtMWMwZS00YzVjLTg5ZDMtMGU1MmFkODVjY2Jk' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+
+

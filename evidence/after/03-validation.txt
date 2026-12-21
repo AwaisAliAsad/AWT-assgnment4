@@ -1,0 +1,12 @@
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"text": 12345}' | cut -c1-300
+{"error":"invalid request","issues":[{"field":"text","message":"Invalid input: expected string, received number"}]}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"text": "chini kitni hai", "waId": {"$ne": null}}' | cut -c1-300
+{"error":"invalid request","issues":[{"field":"waId","message":"Invalid input: expected string, received object"}]}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' -b <owner-session-cookie> -H 'Origin: http://localhost:3100' -X PATCH http://localhost:3100/api/products/PRD-9ADB06 -H 'Content-Type: application/json' -d '{"sale_price": -50, "business_id": "BIZ-ATTACKER", "cost_price": 0}'
+{"error":"invalid request","issues":[{"field":"sale_price","message":"Too small: expected number to be >=0"},{"field":"(body)","message":"Unrecognized keys: \"business_id\", \"cost_price\""}]}
+HTTP 400
+

@@ -6,7 +6,8 @@ PHASE=${1:?before or after}
 BASE=${2:-http://localhost:3100}
 OUT="evidence/$PHASE"
 mkdir -p "$OUT"
-WA='+923001234567'
+WA=+923001234567
+ADMIN_PASSWORD=$(grep ^ADMIN_PASSWORD .env.local | cut -d= -f2)
 
 run() { # run <file> <command...>: echo the command, then its output
   local file=$1; shift
@@ -25,9 +26,11 @@ run 02-secrets.txt "curl -s $BASE/ | grep -o 'TWILIO\|demo-twilio-auth-token[^\\
 
 # 3. Input validation
 run 03-validation.txt "curl -s -w '\\nHTTP %{http_code}\\n' -X POST $BASE/api/message -H 'Content-Type: application/json' -d '{\"text\": 12345}' | cut -c1-300"
-run 03-validation.txt "curl -s -w '\\nHTTP %{http_code}\\n' -X POST $BASE/api/message -H 'Content-Type: application/json' -d '{\"text\": \"$(head -c 6000 /dev/zero | tr '\\0' 'a')\"}' | cut -c1-160"
+run 03-validation.txt "curl -s -w '\\nHTTP %{http_code}\\n' -X POST $BASE/api/message -H 'Content-Type: application/json' -d '{\"text\": \"chini kitni hai\", \"waId\": {\"\$ne\": null}}' | cut -c1-300"
 PID=$(curl -s "$BASE/api/state?waId=%2B923001234567" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const p=JSON.parse(s).products[0];console.log(p?p.id:"")})')
-run 03-validation.txt "curl -s -w '\\nHTTP %{http_code}\\n' -X PATCH $BASE/api/products/$PID -H 'Content-Type: application/json' -d '{\"sale_price\": -50, \"business_id\": \"BIZ-ATTACKER\", \"cost_price\": 0}'"
+# log in as the owner first (cookie jar), so the PATCH reaches validation
+JAR=$(mktemp); curl -s -c "$JAR" -X POST $BASE/api/login -H 'Content-Type: application/json' -d "{\"password\":\"$ADMIN_PASSWORD\"}" > /dev/null
+run 03-validation.txt "curl -s -w '\\nHTTP %{http_code}\\n' -b $JAR -H 'Origin: $BASE' -X PATCH $BASE/api/products/$PID -H 'Content-Type: application/json' -d '{\"sale_price\": -50, \"business_id\": \"BIZ-ATTACKER\", \"cost_price\": 0}'"
 
 # 4. Authorization
 run 04-authz.txt "curl -s -o /dev/null -w 'no cookie            -> HTTP %{http_code}\\n' $BASE/api/admin/export"
@@ -47,4 +50,5 @@ run 06-npm-audit.txt "npm audit --omit=dev 2>&1 | grep -v '^$' | head -40"
 run 07-info-disclosure.txt "curl -sI $BASE/ | grep -i 'x-powered-by' || echo '(no X-Powered-By header)'"
 run 07-info-disclosure.txt "ls .next/static/chunks/app/*.map 2>/dev/null | head -3 || true; echo \"source maps shipped: \$(find .next/static -name '*.map' | wc -l | tr -d ' ')\""
 
+sed -i "" "s#$JAR#<owner-session-cookie>#g" "$OUT"/*.txt
 echo "evidence written to $OUT"

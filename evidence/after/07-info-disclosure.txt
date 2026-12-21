@@ -1,0 +1,6 @@
+$ curl -sI http://localhost:3100/ | grep -i 'x-powered-by' || echo '(no X-Powered-By header)'
+(no X-Powered-By header)
+
+$ ls .next/static/chunks/app/*.map 2>/dev/null | head -3 || true; echo "source maps shipped: $(find .next/static -name '*.map' | wc -l | tr -d ' ')"
+source maps shipped: 0
+

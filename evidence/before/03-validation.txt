@@ -1,12 +1,12 @@
-$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"text": 12345}' | cut -c1-300
-{"error":"r.trim is not a function","stack":"TypeError: r.trim is not a function\n    at eh (/Users/awais/DISK D/CUI'27 (BSCS)/SEMESTER 7/ADW/assgn 4/awaaz-next/.next/server/app/api/message/route.js:189:11531)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    a
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3200/api/message -H 'Content-Type: application/json' -d '{"text": 12345}' | cut -c1-300
+{"error":"r.trim is not a function","stack":"TypeError: r.trim is not a function\n    at eh (/private/tmp/claude-501/s/416398004811/scratchpad/awaaz-before/.next/server/app/api/message/route.js:189:11531)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at asy
 HTTP 500
 
-$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3100/api/message -H 'Content-Type: application/json' -d '{"text": ""}' | cut -c1-160
-{"error":"text is required"}
-HTTP 400
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST http://localhost:3200/api/message -H 'Content-Type: application/json' -d '{"text": "chini kitni hai", "waId": {"$ne": null}}' | cut -c1-300
+{"text":"❓ \"chini\" آپ کے سامان میں درج نہیں۔ پہلے اسٹاک شامل کریں۔","voice":null,"meta":{"businessId":"BIZ-CBA54F","language":"ur","transcript":"chini kitni hai","sttProvider":"browser","nluEngine":"rules","confidence":0.7333333333333333,"slots":{"product":"chini","productKey":"sugar","productSour
+HTTP 200
 
-$ curl -s -w '\nHTTP %{http_code}\n' -X PATCH http://localhost:3100/api/products/PRD-5E6FAE -H 'Content-Type: application/json' -d '{"sale_price": -50, "business_id": "BIZ-ATTACKER", "cost_price": 0}'
-{"id":"PRD-5E6FAE","business_id":"BIZ-ATTACKER","name":"آٹا","canonical_key":"flour","unit":"kg","stock_qty":50,"cost_price":0,"sale_price":-50,"low_stock":0,"updated_at":"2026-12-21T17:57:26.591Z"}
+$ curl -s -w '\nHTTP %{http_code}\n' -b <owner-session-cookie> -H 'Origin: http://localhost:3200' -X PATCH http://localhost:3200/api/products/PRD-33088A -H 'Content-Type: application/json' -d '{"sale_price": -50, "business_id": "BIZ-ATTACKER", "cost_price": 0}'
+{"id":"PRD-33088A","business_id":"BIZ-ATTACKER","name":"آٹا","canonical_key":"flour","unit":"kg","stock_qty":50,"cost_price":0,"sale_price":-50,"low_stock":0,"updated_at":"2026-12-21T18:02:44.545Z"}
 HTTP 200
 
